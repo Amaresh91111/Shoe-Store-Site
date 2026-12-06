@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Meet the AFTER//IMPACT collection: original, story-driven performance shoes built for your next big moment.">
+  <title>AFTER//IMPACT — Run toward the unknown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f2ea;
+      --muted: #9c9b95;
+      --night: #11110f;
+      --panel: #1a1a17;
+      --line: rgba(245, 242, 234, .14);
+      --acid: #d7ff3f;
+      --orange: #ff6a3d;
+      --mono: "DM Mono", monospace;
+      --display: "Space Grotesk", sans-serif;
+      --page: min(1240px, calc(100% - 64px));
+    }
+
+    * { box-sizing: border-box; }
+    html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 15% 2%, rgba(81, 103, 53, .12), transparent 28%),
+        radial-gradient(ellipse at 90% 44%, rgba(75, 58, 112, .09), transparent 32%),
+        var(--night);
+      color: var(--ink);
+      font-family: var(--display);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      background-image: radial-gradient(rgba(245, 242, 234, .2) .55px, transparent .7px);
+      background-size: 4px 4px;
+      mix-blend-mode: soft-light;
+      opacity: .14;
+      pointer-events: none;
+    }
+    body::selection { background: var(--acid); color: var(--night); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .page-width { width: var(--page); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--acid);
+      font: 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; background: currentColor; border-radius: 50%; }
+
+    .topline {
+      min-height: 32px;
+      display: grid;
+      place-items: center;
+      padding: 6px 16px;
+      background: var(--acid);
+      color: #14150d;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid transparent;
+      transition: background .3s, border-color .3s;
+    }
+    .site-header.scrolled { background: rgba(17, 17, 15, .88); border-color: var(--line); backdrop-filter: blur(16px); }
+    .nav {
+      width: var(--page);
+      min-height: 74px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .wordmark { font-size: 15px; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; }
+    .wordmark span { color: var(--acid); }
+    .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 42px); }
+    .nav-links a, .nav-action {
+      color: #d0cfc8;
+      font: 10px var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-action:hover { color: var(--acid); }
+    .nav-right { display: flex; align-items: center; gap: 21px; }
+    .nav-action { border: 0; background: none; cursor: pointer; }
+    .cart-count { color: var(--acid); }
+    .menu-toggle { display: none; border: 0; background: none; font-size: 22px; cursor: pointer; }
+
+    .hero {
+      position: relative;
+      min-height: min(800px, calc(100svh - 106px));
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 70% 48%, rgba(107, 119, 43, .23), transparent 34%),
+        radial-gradient(ellipse at 85% 20%, rgba(255, 106, 61, .10), transparent 25%),
+        #11110f;
+    }
+    .hero::before {
+      content: "A//I";
+      position: absolute;
+      z-index: -1;
+      right: -2vw;
+      top: 9%;
+      color: rgba(245, 242, 234, .025);
+      font-size: clamp(220px, 40vw, 620px);
+      font-weight: 700;
+      letter-spacing: -.12em;
+      line-height: .8;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 5%;
+      right: -9%;
+      width: min(58vw, 760px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(from 25deg, rgba(215,255,63,.22), rgba(103,72,172,.08), rgba(255,106,61,.16), rgba(215,255,63,.22));
+      filter: blur(90px);
+      opacity: .42;
+      animation: ambient-drift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      width: var(--page);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      align-items: center;
+      min-height: inherit;
+      padding: 72px 0 90px;
+    }
+    .hero-copy { position: relative; z-index: 2; padding-bottom: 14px; }
+    .hero h1 {
+      max-width: 720px;
+      margin: 22px 0 18px;
+      font-size: clamp(56px, 8.5vw, 112px);
+      font-weight: 600;
+      letter-spacing: -.09em;
+      line-height: .88;
+      text-transform: uppercase;
+    }
+    .hero h1 em { color: var(--acid); font-style: normal; }
+    .hero-description { max-width: 365px; color: #aaa9a1; font-size: 14px; line-height: 1.7; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 32px; }
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 0 21px;
+      border: 1px solid var(--acid);
+      background: var(--acid);
+      color: #15170e;
+      font: 11px var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .2s, color .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-3px); background: transparent; color: var(--acid); }
+    .text-link { color: #d7d5cd; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .text-link span { display: inline-block; margin-left: 8px; color: var(--acid); transition: transform .2s; }
+    .text-link:hover span { transform: translateX(5px); }
+    .hero-art {
+      position: relative;
+      min-height: 480px;
+      display: grid;
+      place-items: center;
+      transform: translate3d(var(--mx, 0), var(--my, 0), 0);
+      transition: transform .4s ease-out;
+    }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 5% 2%;
+      border: 1px solid rgba(245, 242, 234, .18);
+      transform: rotate(3deg);
+    }
+    .hero-photo {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 600px);
+      height: clamp(330px, 42vw, 510px);
+      object-fit: cover;
+      object-position: center 56%;
+      border: 1px solid rgba(245, 242, 234, .14);
+      box-shadow: 0 38px 70px rgba(0, 0, 0, .46);
+    }
+    .hero-stamp {
+      position: absolute;
+      right: 0;
+      bottom: 8%;
+      color: #cac9c1;
+      font: 9px var(--mono);
+      letter-spacing: .12em;
+      line-height: 1.8;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    .hero-stamp strong { color: var(--acid); font-weight: 400; }
+    .hero-index { position: absolute; bottom: 27px; left: 50%; transform: translateX(-50%); color: #77766f; font: 9px var(--mono); letter-spacing: .12em; white-space: nowrap; }
+    .scroll-cue { position: absolute; left: max(32px, calc((100% - 1240px)/2)); bottom: 26px; display: flex; align-items: center; gap: 10px; color: #88877f; font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .scroll-cue i { display: block; width: 34px; height: 1px; background: var(--acid); animation: pulse-line 1.5s ease-in-out infinite; }
+
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); background: #171714; }
+    .ticker-track { width: max-content; display: flex; align-items: center; gap: 24px; padding: 15px 0; animation: marquee 26s linear infinite; }
+    .ticker-track span { color: #c6c5bd; font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .ticker-track b { color: var(--acid); font-size: 14px; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+
+    section.content-section { padding: clamp(88px, 11vw, 150px) 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 48px; }
+    .section-heading h2 {
+      max-width: 670px;
+      margin: 15px 0 0;
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 500;
+      letter-spacing: -.075em;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+    .section-heading h2 span { color: var(--acid); }
+    .section-note { max-width: 250px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .collection {
+      background:
+        radial-gradient(ellipse at 8% 14%, rgba(215, 255, 63, .075), transparent 29%),
+        radial-gradient(ellipse at 93% 82%, rgba(104, 79, 156, .11), transparent 34%),
+        #181815;
+      border-block: 1px solid rgba(245, 242, 234, .06);
+    }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .product-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(245, 242, 234, .11);
+      background: #20201c;
+      transition: border-color .25s, transform .35s;
+    }
+    .product-card:hover { border-color: var(--product-accent, rgba(215, 255, 63, .6)); transform: translateY(-7px); }
+    .product-visual {
+      position: relative;
+      height: clamp(270px, 25vw, 340px);
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, var(--glow, rgba(215,255,63,.12)), transparent 62%);
+    }
+    .product-visual::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(10, 10, 9, .7));
+      pointer-events: none;
+    }
+    .product-photo { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 58%; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .product-card:hover .product-photo { transform: scale(1.045); }
+    .edition-tag, .visual-edition { position: absolute; z-index: 2; padding: 7px 9px; border: 1px solid rgba(245, 242, 234, .34); color: #f5f2ea; font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .edition-tag { top: 17px; left: 17px; background: rgba(15, 15, 14, .45); }
+    .visual-edition { bottom: 15px; left: 17px; border: 0; padding: 0; }
+    .product-info { padding: 20px 20px 22px; }
+    .product-line { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .product-name { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: -.04em; }
+    .product-price { color: var(--product-accent, var(--acid)); font: 12px var(--mono); }
+    .product-info p { margin: 9px 0 16px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .color-picker { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 18px; }
+    .color-picker-label { color: var(--muted); font: 8px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .color-picker-label strong { display: block; margin-top: 5px; color: var(--ink); font-size: 9px; font-weight: 400; }
+    .color-options { display: flex; gap: 8px; }
+    .color-swatch { width: 22px; height: 22px; padding: 0; border: 1px solid rgba(255,255,255,.52); border-radius: 50%; background: var(--swatch); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .color-swatch:hover { transform: scale(1.12); }
+    .color-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--swatch); }
+    .color-swatch:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 15px; }
+    .add-button { border: 0; background: none; color: var(--ink); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .add-button span { color: var(--product-accent, var(--acid)); margin-left: 6px; transition: margin .2s; }
+    .add-button:hover span { margin-left: 11px; }
+
+    .manifesto {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 8% 28%, rgba(56, 151, 145, .11), transparent 34%),
+        radial-gradient(ellipse at 90% 90%, rgba(255, 106, 61, .075), transparent 32%);
+    }
+    .manifesto::after { content: "MOVE"; position: absolute; right: -3vw; bottom: -10vw; color: rgba(245, 242, 234, .025); font-size: clamp(170px, 30vw, 420px); font-weight: 700; letter-spacing: -.12em; line-height: 1; pointer-events: none; }
+    .manifesto-inner { position: relative; z-index: 1; display: grid; grid-template-columns: .7fr 1.3fr; gap: 9vw; align-items: start; }
+    .manifesto h2 { margin: 0; font-size: clamp(42px, 6vw, 76px); font-weight: 500; letter-spacing: -.08em; line-height: .95; text-transform: uppercase; }
+    .manifesto h2 span { color: var(--orange); }
+    .manifesto-copy { max-width: 590px; padding-top: 5px; }
+    .manifesto-copy p { margin: 0 0 24px; color: #aaa9a1; font-size: clamp(15px, 1.7vw, 20px); line-height: 1.65; }
+    .manifesto-copy strong { color: var(--ink); font-weight: 500; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 53px; padding-top: 23px; border-top: 1px solid var(--line); }
+    .stat strong { display: block; color: var(--acid); font-size: 35px; font-weight: 500; letter-spacing: -.07em; }
+    .stat span { color: var(--muted); font: 8px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+
+    .feature-strip { padding: 24px 0; border-block: 1px solid var(--line); background: #d7ff3f; color: #15170e; }
+    .feature-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature { display: flex; align-items: center; gap: 12px; font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .feature b { font-size: 18px; font-weight: 400; }
+
+    .reviews {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 90%, rgba(215, 255, 63, .07), transparent 33%),
+        #181815;
+    }
+    .reviews::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -190px;
+      right: -110px;
+      width: 470px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 106, 61, .2), rgba(112, 78, 162, .1) 42%, transparent 70%);
+      filter: blur(22px);
+      animation: ambient-drift 15s ease-in-out infinite alternate-reverse;
+      pointer-events: none;
+    }
+    .review-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 7vw; align-items: center; }
+    .review-intro h2 { margin: 15px 0 16px; font-size: clamp(42px, 5vw, 66px); font-weight: 500; letter-spacing: -.08em; line-height: .94; text-transform: uppercase; }
+    .review-intro p { max-width: 270px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .review-slider { min-height: 260px; position: relative; padding: 38px; border: 1px solid rgba(245, 242, 234, .19); background: linear-gradient(145deg, rgba(255,255,255,.045), transparent 55%), rgba(32, 32, 28, .9); box-shadow: 0 24px 70px rgba(0, 0, 0, .24); backdrop-filter: blur(8px); }
+    .quote-mark { color: var(--acid); font-size: 42px; line-height: .7; }
+    .review-quote { max-width: 680px; min-height: 110px; margin: 22px 0 26px; font-size: clamp(20px, 2.5vw, 30px); letter-spacing: -.04em; line-height: 1.35; }
+    .review-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .review-person { display: flex; align-items: center; gap: 12px; }
+    .review-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--acid); color: var(--night); font: 10px var(--mono); }
+    .review-person strong { display: block; font-size: 11px; font-weight: 500; }
+    .review-person small { color: var(--muted); font: 8px var(--mono); }
+    .review-controls { display: flex; gap: 8px; }
+    .review-controls button { width: 38px; height: 38px; border: 1px solid var(--line); background: transparent; cursor: pointer; transition: border-color .2s, color .2s; }
+    .review-controls button:hover { color: var(--acid); border-color: var(--acid); }
+    .review-rating { color: var(--acid); font-size: 10px; letter-spacing: .2em; }
+
+    .final-cta { position: relative; padding: 100px 0; overflow: hidden; border-top: 1px solid var(--line); text-align: center; }
+    .final-cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(215,255,63,.09), transparent 55%); pointer-events: none; }
+    .final-cta > * { position: relative; }
+    .final-cta h2 { max-width: 850px; margin: 18px auto 28px; font-size: clamp(48px, 8vw, 100px); font-weight: 500; letter-spacing: -.09em; line-height: .9; text-transform: uppercase; }
+    .final-cta h2 span { color: var(--acid); }
+    .footer { padding: 30px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer small { color: #77766f; font: 8px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .footer small a { color: #aaa9a1; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: #aaa9a1; font: 8px var(--mono); text-transform: uppercase; }
+    .footer-links a:hover { color: var(--acid); }
+    .toast { position: fixed; z-index: 40; right: 24px; bottom: 24px; max-width: calc(100% - 48px); padding: 14px 18px; border: 1px solid var(--acid); background: #1b1c16; color: var(--ink); font: 10px var(--mono); letter-spacing: .05em; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .25s, transform .25s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .reveal { opacity: 0; transform: translateY(38px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.from-left { transform: translateX(-42px); }
+    .reveal.from-right { transform: translateX(42px); }
+    .reveal.is-visible { opacity: 1; transform: translate(0, 0); }
+    .product-card:nth-child(2) { transition-delay: .1s; }
+    .product-card:nth-child(3) { transition-delay: .2s; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes ambient-drift { to { transform: translate3d(-26px, 22px, 0) scale(1.08); } }
+    @keyframes pulse-line { 0%,100% { opacity: .4; transform: scaleX(.7); transform-origin: left; } 50% { opacity: 1; transform: scaleX(1); } }
+
+    @media (max-width: 800px) {
+      :root { --page: min(100% - 40px, 620px); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 65px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px 18px; border-bottom: 1px solid var(--line); background: rgba(17,17,15,.97); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 15px 0; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .nav-right { gap: 14px; }
+      .hero { min-height: auto; }
+      .hero-inner { grid-template-columns: 1fr; padding: 75px 0 100px; }
+      .hero-copy { max-width: 590px; }
+      .hero-art { min-height: 350px; margin-top: -6px; }
+      .hero-photo { width: 100%; max-width: 600px; height: clamp(300px, 64vw, 430px); }
+      .hero-stamp { right: 2%; bottom: 1%; }
+      .scroll-cue { left: 20px; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .product-card:last-child { grid-column: span 2; }
+      .product-card:last-child .product-visual { height: 300px; }
+      .manifesto-inner, .review-layout { grid-template-columns: 1fr; gap: 40px; }
+      .feature-inner { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+    }
+    @media (max-width: 520px) {
+      :root { --page: calc(100% - 36px); }
+      .topline { font-size: 8px; }
+      .nav-right .nav-action:first-child { display: none; }
+      .hero h1 { font-size: clamp(56px, 18vw, 82px); }
+      .hero-description { max-width: 300px; font-size: 13px; }
+      .hero-actions { gap: 16px; }
+      .button { min-height: 46px; padding-inline: 14px; font-size: 9px; }
+      .hero-art { min-height: 270px; margin-top: 14px; }
+      .hero-stamp { font-size: 7px; }
+      .scroll-cue { font-size: 7px; }
+      section.content-section { padding: 82px 0; }
+      .section-heading { display: block; margin-bottom: 32px; }
+      .section-note { margin-top: 18px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-card:last-child { grid-column: auto; }
+      .product-visual, .product-card:last-child .product-visual { height: 290px; }
+      .stat-row { gap: 10px; margin-top: 34px; }
+      .stat strong { font-size: 27px; }
+      .stat span { font-size: 7px; }
+      .feature { font-size: 8px; gap: 8px; }
+      .review-slider { padding: 26px 20px; }
+      .review-quote { min-height: 145px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">First impact drop — limited run, built for whatever comes next</div>
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="After Impact home">AFTER<span>//</span>IMPACT</a>
+      <div class="nav-links" id="nav-links">
+        <a href="#collection">The collection</a>
+        <a href="#story">Our story</a>
+        <a href="#reviews">Field notes</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-action" href="#collection">Explore drop <span aria-hidden="true">↗</span></a>
+        <button class="nav-action cart-button" type="button" aria-label="Shopping bag, 0 items">Bag <span class="cart-count" id="cart-count">[00]</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-copy reveal from-left">
+          <span class="eyebrow">Drop 001 / The aftermath</span>
+          <h1>Run toward<br>the <em>unknown.</em></h1>
+          <p class="hero-description">When the world shifts, you move. Meet a new generation of performance shoes inspired by the ones who rise when everything is on the line.</p>
+          <div class="hero-actions">
+            <a class="button" href="#collection">Meet the collection <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#story">Why we move <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-art" id="hero-art" aria-label="Studio photograph of a pair of white performance sneakers">
+          <img class="hero-photo" src="assets/shoe-editorial.jpg" alt="White performance sneakers photographed against a deep red studio backdrop">
+          <div class="hero-stamp">Vanguard / 01<br><strong>Engineered to endure</strong></div>
+        </div>
+      </div>
+      <div class="scroll-cue"><i></i> Keep moving</div>
+      <div class="hero-index">35° 41' 22.2" N &nbsp; / &nbsp; FIELD TESTED</div>
+    </section>
+
+    <div class="ticker" aria-label="Designed for impact, made to move">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Built for the comeback</span><b>✳</b><span>Move with meaning</span><b>✳</b><span>Made for the moment</span><b>✳</b><span>Built for the comeback</span><b>✳</b><span>Move with meaning</span><b>✳</b><span>Made for the moment</span><b>✳</b>
+        <span>Built for the comeback</span><b>✳</b><span>Move with meaning</span><b>✳</b><span>Made for the moment</span><b>✳</b><span>Built for the comeback</span><b>✳</b><span>Move with meaning</span><b>✳</b><span>Made for the moment</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="content-section collection" id="collection">
+      <div class="page-width">
+        <div class="section-heading reveal">
+          <div>
+            <span class="eyebrow">Three origin stories / one first drop</span>
+            <h2>Choose your<br><span>way through.</span></h2>
+          </div>
+          <p class="section-note">Different strengths. Same finish line. Find the pair that feels like your next chapter.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card reveal">
+            <div class="product-visual">
+              <img class="product-photo" src="assets/shoe-frost.jpg" alt="Frostline colorway performance shoes in a natural studio setting" loading="lazy">
+              <span class="edition-tag">01 / The Vanguard</span>
+              <span class="visual-edition">Frostline / Glacier mesh</span>
+            </div>
+            <div class="product-info">
+              <div class="product-line"><h3 class="product-name">The Vanguard</h3><span class="product-price">$148</span></div>
+              <p>Responsive cushioning. Zero hesitation. For the ones who go first.</p>
+              <div class="color-picker">
+                <span class="color-picker-label">Color story<strong>Frostline</strong></span>
+                <div class="color-options" role="group" aria-label="Select The Vanguard colorway">
+                  <button class="color-swatch" type="button" aria-label="Frostline colorway" aria-pressed="true" style="--swatch:#dfe3e7" data-color-name="Frostline" data-accent="#dfe3e7" data-image="assets/shoe-frost.jpg"></button>
+                  <button class="color-swatch" type="button" aria-label="Terra colorway" aria-pressed="false" style="--swatch:#bd3b2d" data-color-name="Terra" data-accent="#ff6a3d" data-image="assets/shoe-terrain.jpg"></button>
+                  <button class="color-swatch" type="button" aria-label="Signal colorway" aria-pressed="false" style="--swatch:#f2eee4" data-color-name="Signal" data-accent="#d7ff3f" data-image="assets/shoe-editorial.jpg"></button>
+                </div>
+              </div>
+              <div class="product-bottom"><span class="color-picker-label">Three color stories</span><button class="add-button" data-product="The Vanguard" data-variant="Frostline">Add to bag <span>↗</span></button></div>
+            </div>
+          </article>
+          <article class="product-card reveal">
+            <div class="product-visual">
+              <img class="product-photo" src="assets/shoe-terrain.jpg" alt="Terra colorway performance shoes photographed on rugged stone" loading="lazy">
+              <span class="edition-tag">02 / The Afterglow</span>
+              <span class="visual-edition">Terra / Outlast the elements</span>
+            </div>
+            <div class="product-info">
+              <div class="product-line"><h3 class="product-name">The Afterglow</h3><span class="product-price">$158</span></div>
+              <p>Lightweight stability and a little fire. Leave a mark on every mile.</p>
+              <div class="color-picker">
+                <span class="color-picker-label">Color story<strong>Terra</strong></span>
+                <div class="color-options" role="group" aria-label="Select The Afterglow colorway">
+                  <button class="color-swatch" type="button" aria-label="Frostline colorway" aria-pressed="false" style="--swatch:#dfe3e7" data-color-name="Frostline" data-accent="#dfe3e7" data-image="assets/shoe-frost.jpg"></button>
+                  <button class="color-swatch" type="button" aria-label="Terra colorway" aria-pressed="true" style="--swatch:#bd3b2d" data-color-name="Terra" data-accent="#ff6a3d" data-image="assets/shoe-terrain.jpg"></button>
+                  <button class="color-swatch" type="button" aria-label="Signal colorway" aria-pressed="false" style="--swatch:#f2eee4" data-color-name="Signal" data-accent="#d7ff3f" data-image="assets/shoe-editorial.jpg"></button>
+                </div>
+              </div>
+              <div class="product-bottom"><span class="color-picker-label">Three color stories</span><button class="add-button" data-product="The Afterglow" data-variant="Terra">Add to bag <span>↗</span></button></div>
+            </div>
+          </article>
+          <article class="product-card reveal">
+            <div class="product-visual">
+              <img class="product-photo" src="assets/shoe-editorial.jpg" alt="Signal colorway performance shoes against a dramatic studio backdrop" loading="lazy">
+              <span class="edition-tag">03 / The Deep Current</span>
+              <span class="visual-edition">Signal / Ready for the next mile</span>
+            </div>
+            <div class="product-info">
+              <div class="product-line"><h3 class="product-name">The Deep Current</h3><span class="product-price">$168</span></div>
+              <p>Quiet power underfoot. A smooth, steady ride for the long way home.</p>
+              <div class="color-picker">
+                <span class="color-picker-label">Color story<strong>Signal</strong></span>
+                <div class="color-options" role="group" aria-label="Select The Deep Current colorway">
+                  <button class="color-swatch" type="button" aria-label="Frostline colorway" aria-pressed="false" style="--swatch:#dfe3e7" data-color-name="Frostline" data-accent="#dfe3e7" data-image="assets/shoe-frost.jpg"></button>
+                  <button class="color-swatch" type="button" aria-label="Terra colorway" aria-pressed="false" style="--swatch:#bd3b2d" data-color-name="Terra" data-accent="#ff6a3d" data-image="assets/shoe-terrain.jpg"></button>
+                  <button class="color-swatch" type="button" aria-label="Signal colorway" aria-pressed="true" style="--swatch:#f2eee4" data-color-name="Signal" data-accent="#d7ff3f" data-image="assets/shoe-editorial.jpg"></button>
+                </div>
+              </div>
+              <div class="product-bottom"><span class="color-picker-label">Three color stories</span><button class="add-button" data-product="The Deep Current" data-variant="Signal">Add to bag <span>↗</span></button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section manifesto" id="story">
+      <div class="page-width manifesto-inner">
+        <div class="reveal from-left">
+          <span class="eyebrow">More than a finish line</span>
+          <h2>When it<br>gets <span>real,</span><br>get moving.</h2>
+        </div>
+        <div class="manifesto-copy reveal from-right">
+          <p><strong>AFTER//IMPACT is made for the moment after the moment.</strong> The breath you take. The choice you make. The first step back into it.</p>
+          <p>We build expressive, hard-working footwear for everyday heroes: early alarms, extra laps, long walks, fresh starts. No capes required.</p>
+          <div class="stat-row">
+            <div class="stat"><strong>01</strong><span>First collection</span></div>
+            <div class="stat"><strong>∞</strong><span>Ways forward</span></div>
+            <div class="stat"><strong>100%</strong><span>Made to move</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="feature-strip">
+      <div class="page-width feature-inner">
+        <div class="feature"><b>↗</b> Responsive energy return</div>
+        <div class="feature"><b>✳</b> Lightweight engineered mesh</div>
+        <div class="feature"><b>◎</b> All-day comfort, all-day grit</div>
+        <div class="feature"><b>↻</b> 30-day move-it guarantee</div>
+      </div>
+    </div>
+
+    <section class="content-section reviews" id="reviews">
+      <div class="page-width review-layout">
+        <div class="review-intro reveal from-left">
+          <span class="eyebrow">Professional field notes / sample copy</span>
+          <h2>Pro focus.<br>Sample notes.</h2>
+          <p>Illustrative perspectives from a running coach, sports physio and trail runner. Replace with verified, permission-based reviews before publishing.</p>
+        </div>
+        <div class="review-slider reveal from-right" aria-live="polite">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <p class="review-quote" id="review-quote">For a daily trainer, I look for a secure heel and an easy roll-through. Those are the details this concept is aiming to deliver.</p>
+          <div class="review-footer">
+            <div class="review-person">
+              <div class="review-avatar" id="review-avatar">01</div>
+              <div><strong id="review-name">Demo reviewer 01</strong><small id="review-detail">Distance running coach · Sample copy</small></div>
+            </div>
+            <div>
+              <div class="review-rating" aria-label="Illustrative rating graphic, not a real customer rating">★★★★★</div>
+              <div class="review-controls">
+                <button type="button" id="review-prev" aria-label="Previous review">←</button>
+                <button type="button" id="review-next" aria-label="Next review">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="page-width reveal">
+        <span class="eyebrow">Your next chapter starts here</span>
+        <h2>The world won't<br>move <span>itself.</span></h2>
+        <a class="button" href="#collection">Find your pair <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page-width footer-inner">
+      <a class="wordmark" href="#home">AFTER<span>//</span>IMPACT</a>
+      <small>© 2026 After//Impact. Built for your next move.<br>Concept footwear photos: <a href="https://www.pexels.com/photo/a-person-in-tights-7927948/" target="_blank" rel="noopener noreferrer">Ron Lach</a>, <a href="https://www.pexels.com/photo/a-pair-of-red-sports-shoes-on-the-rocks-6246832/" target="_blank" rel="noopener noreferrer">Rubenstein</a>, <a href="https://www.pexels.com/photo/white-shoes-on-a-red-background-11324527/" target="_blank" rel="noopener noreferrer">Hurrah Suhail</a> / Pexels</small>
+      <div class="footer-links"><a href="#story">Our story</a><a href="#collection">Collection</a><a href="#reviews">Reviews</a></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const header = document.querySelector("#site-header");
+    const menuToggle = document.querySelector("#menu-toggle");
+    const navLinks = document.querySelector("#nav-links");
+    const cartCount = document.querySelector("#cart-count");
+    const cartButton = document.querySelector(".cart-button");
+    const toast = document.querySelector("#toast");
+    let cartItems = 0;
+    let toastTimer;
+
+    const updateScrollState = () => header.classList.toggle("scrolled", window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.textContent = "☰";
+    }));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    const showToast = message => {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    };
+    document.querySelectorAll(".product-card").forEach(card => {
+      const photo = card.querySelector(".product-photo");
+      const colorLabel = card.querySelector(".color-picker-label strong");
+      const photoLabel = card.querySelector(".visual-edition");
+      const addButton = card.querySelector(".add-button");
+      card.querySelectorAll(".color-swatch").forEach(swatch => {
+        swatch.addEventListener("click", () => {
+          card.querySelectorAll(".color-swatch").forEach(option => option.setAttribute("aria-pressed", "false"));
+          swatch.setAttribute("aria-pressed", "true");
+          photo.src = swatch.dataset.image;
+          photo.alt = `${card.querySelector(".product-name").textContent} in the ${swatch.dataset.colorName} colorway`;
+          colorLabel.textContent = swatch.dataset.colorName;
+          photoLabel.textContent = `${swatch.dataset.colorName} / ${swatch.dataset.colorName === "Frostline" ? "Glacier mesh" : swatch.dataset.colorName === "Terra" ? "Outlast the elements" : "Ready for the next mile"}`;
+          addButton.dataset.variant = swatch.dataset.colorName;
+          card.style.setProperty("--product-accent", swatch.dataset.accent);
+        });
+      });
+    });
+    document.querySelectorAll(".add-button").forEach(button => button.addEventListener("click", () => {
+      cartItems += 1;
+      cartCount.textContent = `[${String(cartItems).padStart(2, "0")}]`;
+      cartButton.setAttribute("aria-label", `Shopping bag, ${cartItems} ${cartItems === 1 ? "item" : "items"}`);
+      showToast(`${button.dataset.product} · ${button.dataset.variant} colorway added to your bag.`);
+    }));
+    cartButton.addEventListener("click", () => {
+      showToast(cartItems ? `Your bag has ${cartItems} ${cartItems === 1 ? "pair" : "pairs"} — checkout coming soon.` : "Your bag is ready for its first pair.");
+    });
+
+    const reviews = [
+      { quote: "For a daily trainer, I look for a secure heel and an easy roll-through. Those are the details this concept is aiming to deliver.", name: "Demo reviewer 01", detail: "Distance running coach · Sample copy", avatar: "01" },
+      { quote: "A comfortable fit and a stable platform matter more than flashy tech. Keep the cushioning supportive without making the shoe feel heavy.", name: "Demo reviewer 02", detail: "Sports physiotherapist · Sample copy", avatar: "02" },
+      { quote: "Good trail shoes should feel predictable on loose ground and still be comfortable on the walk back. That's the target I'd test for here.", name: "Demo reviewer 03", detail: "Trail ultrarunner · Sample copy", avatar: "03" }
+    ];
+    let reviewIndex = 0;
+    const renderReview = () => {
+      const review = reviews[reviewIndex];
+      document.querySelector("#review-quote").textContent = review.quote;
+      document.querySelector("#review-name").textContent = review.name;
+      document.querySelector("#review-detail").textContent = review.detail;
+      document.querySelector("#review-avatar").textContent = review.avatar;
+    };
+    document.querySelector("#review-prev").addEventListener("click", () => {
+      reviewIndex = (reviewIndex - 1 + reviews.length) % reviews.length;
+      renderReview();
+    });
+    document.querySelector("#review-next").addEventListener("click", () => {
+      reviewIndex = (reviewIndex + 1) % reviews.length;
+      renderReview();
+    });
+
+    const heroArt = document.querySelector("#hero-art");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    heroArt.addEventListener("pointermove", event => {
+      if (reduceMotion.matches || event.pointerType === "touch") return;
+      const rect = heroArt.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      heroArt.style.setProperty("--mx", `${x * 12}px`);
+      heroArt.style.setProperty("--my", `${y * 12}px`);
+    });
+    heroArt.addEventListener("pointerleave", () => {
+      heroArt.style.setProperty("--mx", "0px");
+      heroArt.style.setProperty("--my", "0px");
+    });
+  </script>
+</body>
+</html>
